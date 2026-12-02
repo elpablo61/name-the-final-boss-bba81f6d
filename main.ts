@@ -13,8 +13,9 @@ const BOSS_NAME = "The Drowned Choir";
 
 // Guard: the entry is a single boss name — it must be non-empty and
 // short enough to fit a health-bar label. Fail loudly instead of
-// writing a blank or absurd entry.
-if (BOSS_NAME.length === 0 || BOSS_NAME.length > 60) {
+// writing a blank or absurd entry. The kit gate also rejects a name
+// that is only whitespace, so check the trimmed length too.
+if (BOSS_NAME.length === 0 || BOSS_NAME.trim().length === 0 || BOSS_NAME.length > 60) {
   throw new Error(`Invalid boss name (length ${BOSS_NAME.length}): ${JSON.stringify(BOSS_NAME)}`);
 }
 
